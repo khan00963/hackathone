@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-container">
+  <div class="signup-card">
+    <!-- Brand / Logo -->
+    <div class="brand-section">
+      <div class="logo-circle">💉</div>
+      <h2>Create Your Account</h2>
+      <p class="subtitle">Join as Doctor, Patient, or Receptionist</p>
+    </div>
+
+    <!-- Signup Form -->
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+      </div>
+
+      <div class="form-group">
+        <label>Role</label>
+        <div class="roles">
+          <div class="role" data-role="patient">Patient</div>
+          <div class="role" data-role="doctor">Doctor</div>
+          <div class="role" data-role="receptionist">Receptionist</div>
+        </div>
+        <input type="hidden" id="role" required>
+      </div>
+
+      <button type="submit" class="signup-btn">Create Account</button>
+    </form>
+
+    <p class="login-link">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+<script>
+  // Role selection click logic
+  const roleDivs = document.querySelectorAll(".role");
+  const roleInput = document.getElementById("role");
+
+  roleDivs.forEach(r => {
+    r.addEventListener("click", () => {
+      roleDivs.forEach(x => x.classList.remove("active"));
+      r.classList.add("active");
+      roleInput.value = r.dataset.role;
+    });
+  });
+</script>
+
+</body>
+</html>

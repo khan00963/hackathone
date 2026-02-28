@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <div class="logo-circle">💉</div>
+    <span class="brand-title">My Project Dashboard</span>
+  </div>
+  <div class="navbar-right">
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+  </div>
+</nav>
+
+<!-- Dashboard Wrapper -->
+<div class="dashboard-wrapper">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <ul>
+      <li><a href="dashboard.html">Home</a></li>
+      <li><a href="#" id="myPatientsLink">My Patients</a></li>
+      <li><a href="#">Upload Product</a></li>
+      <li><a href="#">Cart</a></li>
+      <li><a href="#">Orders</a></li>
+      <li><a href="#">Profile</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    <div class="welcome-card">
+      <h1>Welcome, <span id="username">User</span>!</h1>
+      <p>Your role: <span id="roleDisplay">Patient</span></p>
+
+      <!-- My Patients Section -->
+      <div id="myPatientsSection" class="hidden">
+        <h2>Patient Management</h2>
+        <div class="patient-buttons">
+          <button id="addPatientBtn">Add Patient</button>
+          <button id="editPatientBtn">Edit Patient</button>
+          <button id="viewProfileBtn">View Patient Profile</button>
+          <button id="viewHistoryBtn">View Medical History</button>
+        </div>
+        <div id="patientsList"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modals -->
+<div id="patientModal" class="modal hidden">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+    <h2 id="modalTitle">Add Patient</h2>
+    <form id="patientForm">
+      <input type="text" id="patientName" placeholder="Full Name" required>
+      <input type="number" id="patientAge" placeholder="Age" required>
+      <select id="patientGender" required>
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="text" id="patientContact" placeholder="Contact" required>
+      <textarea id="patientNotes" placeholder="Notes"></textarea>
+      <button type="submit">Save Patient</button>
+    </form>
+  </div>
+</div>
+
+<div id="profileModal" class="modal hidden">
+  <div class="modal-content">
+    <span class="close" id="closeProfileModal">&times;</span>
+    <h2>Patient Profile</h2>
+    <p><strong>Name:</strong> <span id="profileName"></span></p>
+    <p><strong>Age:</strong> <span id="profileAge"></span></p>
+    <p><strong>Gender:</strong> <span id="profileGender"></span></p>
+    <p><strong>Contact:</strong> <span id="profileContact"></span></p>
+    <p><strong>Notes:</strong> <span id="profileNotes"></span></p>
+  </div>
+</div>
+
+<div id="historyModal" class="modal hidden">
+  <div class="modal-content">
+    <span class="close" id="closeHistoryModal">&times;</span>
+    <h2>Medical History Timeline</h2>
+    <div id="historyTimeline"></div>
+  </div>
+</div>
+
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>

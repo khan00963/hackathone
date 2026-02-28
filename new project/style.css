@@ -1,0 +1,161 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #1d2671, #c33764);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Main Card */
+.signup-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  color: white;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Brand / Logo */
+.logo-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  color: white;
+  margin: auto;
+  box-shadow: 0 8px 20px rgba(37, 99, 235,0.3);
+}
+
+.brand-section h2 {
+  text-align: center;
+  font-weight: 600;
+  margin-top: 15px;
+  color: #ffffff;
+}
+
+.subtitle {
+  text-align: center;
+  color: #cce0ff;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.form-group input:focus {
+  background: rgba(255,255,255,0.25);
+  box-shadow: 0 0 0 2px #00f2fe;
+}
+
+/* Role Cards */
+.roles {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.role {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.role:hover {
+  background: rgba(255,255,255,0.35);
+  transform: translateY(-2px);
+}
+
+.role.active {
+  background: #00f2fe;
+  color: #1d2671;
+  font-weight: 600;
+}
+
+/* Submit Button */
+.signup-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 30px;
+  background: #00f2fe;
+  color: #1d2671;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.signup-btn:hover {
+  background: white;
+  color: black;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+/* Login link */
+.login-link {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #00f2fe;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:480px){
+  .roles { flex-direction: column; }
+}
